@@ -67,3 +67,50 @@ class CityDAO:
         cursor.close()
         conn.close()
         return [City(*row) for row in rows]
+
+    @staticmethod
+    def get_cities_with_weather_conditions():
+        conn = get_connection()
+
+
+        cursor = conn.cursor(dictionary=True)
+
+        cursor.execute("""
+            SELECT 
+                c.id AS city_id,
+                c.name AS city_name,
+                wc.id AS condition_id,
+                wc.code,
+                wc.description,
+                wc.icon_url
+            FROM Cities c
+            LEFT JOIN CityWeatherCondition cwc ON c.id = cwc.city_id
+            LEFT JOIN WeatherConditions wc ON cwc.condition_id = wc.id
+            ORDER BY c.id;
+        """)
+
+        rows = cursor.fetchall()
+
+        result = {}
+
+        for row in rows:
+            city_id = row["city_id"]
+
+            # якщо міста ще нема – створити
+            if city_id not in result:
+                result[city_id] = {
+                    "city_id": city_id,
+                    "city_name": row["city_name"],
+                    "weather_conditions": []
+                }
+
+            # якщо в міста немає умов → null → не додаємо
+            if row["condition_id"] is not None:
+                result[city_id]["weather_conditions"].append({
+                    "condition_id": row["condition_id"],
+                    "code": row["code"],
+                    "description": row["description"],
+                    "icon_url": row["icon_url"]
+                })
+
+        return list(result.values())

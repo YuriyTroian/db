@@ -40,6 +40,6 @@ def by_country(country_id):
 
 @city_bp.route("/with_conditions", methods=["GET"])
 def get_cities_with_conditions():
-    cities = CityDAO.get_cities_with_conditions()
+    cities = CityDAO.get_cities_with_weather_conditions()
     return jsonify(cities)
 

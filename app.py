@@ -4,8 +4,12 @@ from controllers.country_controller import country_bp
 from controllers.city_controller import city_bp
 from controllers.weather_condition_controller import weather_condition_bp
 
+
 app = Flask(__name__)
 CORS(app)
+
+
+
 
 app.register_blueprint(country_bp, url_prefix="/countries")
 app.register_blueprint(city_bp, url_prefix="/cities")
