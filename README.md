@@ -1,27 +1,64 @@
-# flask_accuweather
-Flask backend for AccuWeatherDB (MySQL)
+# AccuWeather 
 
-## Setup
-1. Create MySQL database and run `db/init_db.sql` (the schema + sample data).
-2. Update `config.py` with your DB credentials.
-3. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-4. Run the app:
-   ```
-   python app.py
-   ```
-5. The API is available at `http://localhost:5000/`
+**AccuWeather** — це RESTful API для моніторингу погоди, яке дозволяє відстежувати погодинні та денні прогнози, температуру води, а також отримувати сповіщення про погодні катаклізми.
+---
 
-## Provided endpoints (examples)
-- GET /countries/
-- GET /countries/<id>
-- POST /countries/
-- PUT /countries/<id>
-- DELETE /countries/<id>
+##  Особливості
+* **Модульна структура**: розділення коду на routes, services, dao та models.
+* **Реляційні зв’язки**: використання FOREIGN KEY для зв’язку таблиць (наприклад Cities → Countries).
 
-Similar endpoints exist for `/cities` and `/weather-conditions`.
+---
 
-## Notes
-- This project uses simple DAO classes with `mysql-connector-python`. It is intentionally lightweight and easy to read.
+##  Технологічний стек
+* **Backend**: Python, Flask.
+* **Database**: MySQL.
+
+---
+
+##  Як запустити проєкт
+
+### Бекенд (Flask)
+Переконайтеся, що у вас встановлено Python та налаштовано віртуальне середовище.
+
+```powershell
+# Перейти у корінь проекту
+cd flask_accuweather
+
+# Активувати віртуальне середовище
+.\venv\Scripts\activate
+
+# Встановити залежності
+pip install -r requirements.txt
+
+# Оновити у `config.py` свої креди DB 
+
+# Запустити сервер
+py app.py
+```
+
+---
+##  API Ендпоінти
+* **POST /countries** — Створення країни (приймає name та iso_code).
+* **GET /countries/** — Список усіх країн.
+* **GET /countries/{id}** — Інформація про країну.
+* **PUT /countries/{id}** — Редагування країни.
+* **DELETE /countries/{id}** — Видалення країни.
+* **GET /cities/by-country/{id}** — Список міст за країною.
+* **GET /cities/with_conditions** — Список міст з погодними умовами.
+
+**Такі ж самі ендпоінти існують для `/cities` and `/weather-conditions`.**
+
+---
+##  Запуск через Docker
+```powershell
+# З кореня проекту виконайте:
+docker-compose up --build
+```
+Після запуску сервіси будуть доступні за адресами:
+
+* **Backend API**: <http://localhost:5000>
+
+* **Database (MySQL)**: localhost:3306
+---
+
+
