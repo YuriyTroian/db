@@ -65,9 +65,7 @@ def delete_region(id):
 
 @proc_bp.route("/region/<int:id>", methods=["PUT"])
 def update_region(id):
-    """
-    Тестуємо тригер заборони модифікації.
-    """
+
     data = request.get_json()
     country_id = data.get("country_id")
     name = data.get("name")
@@ -76,5 +74,4 @@ def update_region(id):
         ProcedureDAO.update_region(id, country_id, name)
         return jsonify({"message": "Region updated successfully"}), 200
     except mysql.connector.Error as e:
-        # Якщо тригер заблокує (код 1644), ми повернемо помилку тут
         return jsonify({"error": str(e)}), 400

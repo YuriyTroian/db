@@ -18,4 +18,4 @@ app.register_blueprint(weather_condition_bp, url_prefix="/weather-conditions")
 app.register_blueprint(proc_bp, url_prefix="/procedures")
 
 if __name__ == "__main__":
-    app.run(debug=True, port=5000)
+    app.run(host='0.0.0.0', port=5000, debug=True)

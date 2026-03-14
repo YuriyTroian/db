@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  database:
+    image: mysql:8
+    container_name: accuweather_database
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: 47911974
+      MYSQL_DATABASE: AccuWeatherDB
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p47911974" ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
+  backend:
+    build: .
+    container_name: accuweather_backend
+    command: python app.py
+    volumes:
+      - .:/accuweather-app
+    ports:
+      - "5000:5000"
+    depends_on:
+      database:
+        condition: service_healthy
+
+    environment:
+      DB_HOST: database
+      DB_USER: root
+      DB_PASSWORD: 47911974
+      DB_NAME: AccuWeatherDB
+
+
+
+volumes:
+  mysql_data:
